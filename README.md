@@ -1,14 +1,26 @@
 # Trader behaviour analysis
 
-A notebook that reads MetaTrader 4 account statements and turns each client's trading history into a behaviour profile, to support a dealing desk's decision to **internalise** a client's flow or **hedge** it in the market.
+A dealing desk has to decide, client by client, whether to **internalise** the client's flow or **hedge** it in the market. This notebook turns a MetaTrader 4 account statement into a behaviour profile that supports that decision.
 
-**Open the analysis:** [`trader_behaviour_analysis.ipynb`](trader_behaviour_analysis.ipynb) (GitHub displays it with its tables and static charts; the interactive dashboard in step 1.14 needs the notebook to be run locally).
+## Why this notebook exists
 
-## Why behaviour, not just profit
+**The problem.** On the dealing desk where I first built this, client accounts were reviewed by reading the trade history line by line. There was no tool and no shared framework, so two dealers could read the same account differently. Reading several hundred trades by eye is slow and tiring, and it misses exactly the details that matter: a size that creeps up after losses, or a profit that comes from two lucky weeks.
 
-Profit and loss alone is a poor guide to how a desk should treat a client. The account below ended the period slightly in profit. Replayed at one fixed size (the account's own average lot), the same trades lose money. The difference is that this trader bets about three times bigger after every loss.
+**What I built.** A tool that measures every account the same way, in seconds, and shows the result as charts and one comparable row per trader. I used it daily. This repository is that analysis rebuilt from scratch on synthetic data.
+
+**What it changes for the desk.**
+
+- **Same yardstick for every client.** The review no longer depends on who reads the account or how tired they are.
+- **Patterns a list of trades hides.** Sizing after losses, leverage actually used, and how the profit is spread over time become visible at a glance.
+- **A reasoned starting point.** Each account gets an indication (hedge, internalise, watch list) with the checks behind it. The dealer still decides.
+
+## An example of what the eye misses
+
+The account below ended the period slightly in profit, which is what a dealer sees first in a statement. Replayed at one fixed size (the account's own average lot), the same trades lose money. The profit exists only because this trader bets about three times bigger after every loss.
 
 ![Equity curve against the same trades at the account's average size](images/equity_vs_constant_size.png)
+
+**Open the analysis:** [`trader_behaviour_analysis.ipynb`](trader_behaviour_analysis.ipynb) (GitHub displays it with its tables and static charts; the interactive dashboard in step 1.14 needs the notebook to be run locally).
 
 ## What the notebook does
 
@@ -53,12 +65,6 @@ pip install -r requirements.txt
 python generate_statements.py        # optional: the statements are already included
 jupyter notebook trader_behaviour_analysis.ipynb
 ```
-
-## Why this exists
-
-On the dealing desk where I first built this, client accounts were reviewed by reading the trade history line by line, with no tool and no shared framework. That is slow and tiring, and details get missed: a size that creeps up after losses, or a profit that comes from two lucky weeks, is hard to see in a list of several hundred trades.
-
-I built a tool that standardised the review, so that every account is measured the same way in seconds, and used it daily. This repository is that analysis rebuilt from scratch on synthetic data.
 
 ## Stack
 
