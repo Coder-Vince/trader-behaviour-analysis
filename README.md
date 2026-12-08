@@ -4,9 +4,9 @@ A dealing desk has to decide, client by client, whether to **internalise** the c
 
 ## Why this notebook exists
 
-**The problem.** On the dealing desk where I first built this, client accounts were reviewed by reading the trade history line by line. There was no tool and no shared framework, so two dealers could read the same account differently. Reading several hundred trades by eye is slow and tiring, and it misses exactly the details that matter: a size that creeps up after losses, or a profit that comes from two lucky weeks.
+**The problem.** On the dealing desk where I first built this, client accounts were reviewed by the dealers by reading the trade history line by line and I was as surprised as you are when I've seen that this analysis was done manually given the importance of risk management and the amount of information to process. There was no tool and no shared framework, so two dealers could read the same account differently. Reading several hundred trades by eye is slow and tiring, and it misses exactly the details that matter: a size that creeps up after losses, or a profit that comes from two lucky weeks.
 
-**What I built.** A tool that measures every account the same way, in seconds, and shows the result as charts and one comparable row per trader. I used it daily. This repository is that analysis rebuilt from scratch on synthetic data.
+**What I built.** A tool that measures every account the same way, in seconds, and shows the result as charts and one comparable row per trader. I used it daily. This repository is that analysis rebuilt from scratch on synthetic data (for data protection purpose). 
 
 **What it changes for the desk.**
 
